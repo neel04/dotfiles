@@ -165,3 +165,9 @@ if ! printf "%s" ":$PATH:" | grep -F -q ':/Users/neel/.local/bin:'; then
   export PATH='/Users/neel/.local/bin':$PATH
 fi
 # <<< flywheel PATH <<<
+
+# Lium CLI
+export PATH="/Users/neel/.lium/bin:$PATH"
+
+# Lium CLI completion
+command -v lium >/dev/null 2>&1 && eval "$(_LIUM_COMPLETE=zsh_source lium)"
