@@ -1,0 +1,14 @@
+# gruvbox_dark_hard plus greyed-out dead code.
+#
+# Upstream gruvbox ships "diagnostic.unnecessary" commented out, so unused
+# imports/variables get the normal curl underline instead of dimming. LSPs that
+# tag diagnostics with DiagnosticTag.Unnecessary (basedpyright, pyrefly,
+# rust-analyzer) drive this.
+#
+# Diagnostic styles overlay syntax highlighting rather than replacing it, so the
+# fg here mutes the token while its normal highlight still shows through. dim
+# alone is unreliable across terminals, hence pairing it with a colour - the same
+# approach andromeda.toml takes.
+inherits = "gruvbox_dark_hard"
+
+"diagnostic.unnecessary" = { fg = "gray", modifiers = ["dim"] }

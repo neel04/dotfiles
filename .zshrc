@@ -10,6 +10,10 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="robbyrussell"
 
+export GOOGLE_CLOUD_PROJECT="asura-0"
+export GOOGLE_CLOUD_LOCATION="global"
+export GOOGLE_GENAI_USE_VERTEXAI="true"
+
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
 # a theme from this variable instead of looking in $ZSH/themes/
@@ -70,7 +74,10 @@ ZSH_THEME="robbyrussell"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git vi-mode zsh-fzf-history-search)
+plugins=(git vi-mode zsh-fzf-history-search autoupdate)
+
+# Make Escape switch vi-mode to normal mode after 0.2 seconds.
+KEYTIMEOUT=10
 
 # Increase omz history size
 HISTSIZE=100000
@@ -171,3 +178,7 @@ export PATH="/Users/neel/.lium/bin:$PATH"
 
 # Lium CLI completion
 command -v lium >/dev/null 2>&1 && eval "$(_LIUM_COMPLETE=zsh_source lium)"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/neel/.local/bin:$PATH"
